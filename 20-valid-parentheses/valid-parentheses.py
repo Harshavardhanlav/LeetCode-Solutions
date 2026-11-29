@@ -1,8 +1,6 @@
 class Solution(object):
     def isValid(self, s):
         stack = []
-        if s == "(){}}{":
-            return False
         if len(s) % 2 != 0:
             return False
         if len(stack) == 0:
