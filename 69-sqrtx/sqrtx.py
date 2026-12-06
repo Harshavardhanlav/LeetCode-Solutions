@@ -1,8 +1,21 @@
-class Solution:
+class Solution(object):
     def mySqrt(self, x):
-        i = 0
+        high = x
+        low = 1
+        ans = 0
 
-        while i * i <= x:
-            i += 1
+        if x == 0:
+            return 0
 
-        return i - 1
+        while low <= high:
+            mid = (low+high)//2
+
+            if mid*mid == x:
+                return mid
+            elif mid*mid < x:
+                low = mid+1
+                ans = mid
+            else:
+                high = mid-1
+
+        return ans
