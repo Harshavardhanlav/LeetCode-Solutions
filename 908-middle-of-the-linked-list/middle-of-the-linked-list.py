@@ -4,12 +4,10 @@ class Solution(object):
         total = 0
         temp = head
 
-        # First traversal: Count nodes
         while temp != None:
             total += 1
             temp = temp.next
 
-        # Find middle position
         if total % 2 == 0:
             middle = (total // 2) + 1
         else:
