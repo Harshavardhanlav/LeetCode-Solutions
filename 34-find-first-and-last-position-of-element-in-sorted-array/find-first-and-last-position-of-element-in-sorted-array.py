@@ -1,38 +1,27 @@
-class Solution(object):
-    def searchRange(self, nums, target):
-        start = 0
-        end = len(nums) - 1
-        first = -1
-
-        while start <= end:
-            mid = (start + end) // 2
-
-            if nums[mid] == target:
-                first = mid
-                end = mid - 1
-
-            elif nums[mid] < target:
-                start = mid + 1
-
+class Solution:
+    def searchRange(self, nums: list[int], target: int) -> list[int]:
+        l=0
+        h=len(nums)-1
+        first=-1
+        while(l<=h):
+            m=(l+h)//2
+            if(nums[m]==target):
+                first=m
+                h=m-1 
+            elif(nums[m]<target):
+                l=m+1
             else:
-                end = mid - 1
-        start = 0
-        end = len(nums) - 1
-        last = -1
-
-        while start <= end:
-            mid = (start + end) // 2
-
-            if nums[mid] == target:
-                last = mid
-                start = mid + 1
-
-            elif nums[mid] < target:
-                start = mid + 1
-
+                h=m-1
+        l=0
+        h=len(nums)-1
+        last=-1
+        while(l<=h):
+            m=(l+h)//2
+            if(nums[m]==target):
+                last=m
+                l=m+1
+            elif(nums[m]<target):
+                l=m+1
             else:
-                end = mid - 1
-
-        return [first, last]
-                
-            
+                h=m-1
+        return [first,last]
