@@ -18,17 +18,9 @@ class Solution:
             else:
                 val2 = l2.val
             sum_i = val1 + val2 + carry
-            print(val1,val2,end = " ")
-            print(sum_i)
-            if len(str(sum_i)) > 1:
-                print("entered")
-                newNode = ListNode((sum_i % 10))
-                carry = sum_i // 10
-                print(carry)
-            else:
-                print(carry)
-                newNode = ListNode(sum_i)
-                carry = 0
+            digit = sum_i % 10
+            carry = sum_i // 10
+            newNode = ListNode(digit) 
             if l3 == None:
                 l3 = newNode
                 tailNode = newNode
